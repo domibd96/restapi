@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance - Enterprise</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Personal Finance Enterprise wird geladen...</p>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1 class="auth-title">Personal Finance</h1>
+                <p class="auth-subtitle">Enterprise Edition</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Anmelden</button>
+                <button class="auth-tab" data-tab="register">Registrieren</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">E-Mail</label>
+                    <input type="email" id="login-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Passwort</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <button type="button" class="auth-btn" onclick="loginButton()">Anmelden</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="register-firstname">Vorname</label>
+                        <input type="text" id="register-firstname" name="first_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-lastname">Nachname</label>
+                        <input type="text" id="register-lastname" name="last_name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">E-Mail</label>
+                    <input type="email" id="register-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Passwort</label>
+                    <input type="password" id="register-password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-phone">Telefon (optional)</label>
+                    <input type="tel" id="register-phone" name="phone">
+                </div>
+                <button type="button" class="auth-btn" onclick="registerButton()">Registrieren</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" class="main-app hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1 class="title">Personal Finance</h1>
+                    <p class="subtitle">Enterprise Atelier</p>
+                </div>
+                <div class="header-actions">
+                    <div class="user-info">
+                        <span id="user-name">Benutzer</span>
+                        <button id="logout-btn" class="logout-btn">Abmelden</button>
+                    </div>
+                </div>
+                <div class="header-accent">
+                    <div class="accent-line"></div>
+                    <div class="accent-dot"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-container">
+                <button class="nav-btn active" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </button>
+                <button class="nav-btn" data-section="accounts">
+                    <span class="nav-icon">🏦</span>
+                    <span class="nav-text">Konten</span>
+                </button>
+                <button class="nav-btn" data-section="transactions">
+                    <span class="nav-icon">💸</span>
+                    <span class="nav-text">Transaktionen</span>
+                </button>
+                <button class="nav-btn" data-section="budgets">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Budgets</span>
+                </button>
+                <button class="nav-btn" data-section="invoices">
+                    <span class="nav-icon">🧾</span>
+                    <span class="nav-text">Rechnungen</span>
+                </button>
+                <button class="nav-btn" data-section="analytics">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Analytics</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h2>Dashboard</h2>
+                    <button class="refresh-btn" onclick="refreshDashboard()">🔄</button>
+                </div>
+                
+                <!-- Executive Dashboard Cards -->
+                <div class="executive-overview">
+                    <div class="executive-card primary">
+                        <div class="card-header-exec">
+                            <div class="card-icon-exec">💼</div>
+                            <div class="card-trend positive">+12.3%</div>
+                        </div>
+                        <div class="card-content-exec">
+                            <h3>Vermögensbilanz</h3>
+                            <p id="total-balance" class="card-value-exec">€0.00</p>
+                            <span class="card-subtitle">Gesamter Kontosaldo</span>
+                        </div>
+                        <div class="card-progress">
+                            <div class="progress-indicator" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="executive-card success">
+                        <div class="card-header-exec">
+                            <div class="card-icon-exec">💹</div>
+                            <div class="card-trend positive">+8.7%</div>
+                        </div>
+                        <div class="card-content-exec">
+                            <h3>Cashflow positiv</h3>
+                            <p id="monthly-income" class="card-value-exec">€0.00</p>
+                            <span class="card-subtitle">Monatliches Einkommen</span>
+                        </div>
+                        <div class="card-progress">
+                            <div class="progress-indicator" style="width: 72%"></div>
+                        </div>
+                    </div>
+
+                    <div class="executive-card warning">
+                        <div class="card-header-exec">
+                            <div class="card-icon-exec">📊</div>
+                            <div class="card-trend negative">-2.1%</div>
+                        </div>
+                        <div class="card-content-exec">
+                            <h3>Ausgabenanalyse</h3>
+                            <p id="monthly-expenses" class="card-value-exec">€0.00</p>
+                            <span class="card-subtitle">Monatliche Ausgaben</span>
+                        </div>
+                        <div class="card-progress">
+                            <div class="progress-indicator" style="width: 65%"></div>
+                        </div>
+                    </div>
+
+                    <div class="executive-card info">
+                        <div class="card-header-exec">
+                            <div class="card-icon-exec">🎯</div>
+                            <div class="card-trend neutral">±0%</div>
+                        </div>
+                        <div class="card-content-exec">
+                            <h3>Zielerreichung</h3>
+                            <p id="active-goals" class="card-value-exec">0</p>
+                            <span class="card-subtitle">Aktive Finanzziele</span>
+                        </div>
+                        <div class="card-progress">
+                            <div class="progress-indicator" style="width: 45%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-charts">
+                    <div id="expenses-chart" class="dashboard-chart">
+                        <div class="loading-state">
+                            <div class="loading-spinner">⏳</div>
+                            <p>Lade Ausgaben-Daten...</p>
+                        </div>
+                    </div>
+                    <div id="accounts-chart" class="dashboard-chart">
+                        <div class="loading-state">
+                            <div class="loading-spinner">⏳</div>
+                            <p>Lade Kontostände...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Accounts Section -->
+            <section id="accounts" class="section">
+                <div class="section-header">
+                    <h2>Konten</h2>
+                    <button class="add-btn" onclick="showAddAccountForm()">+ Konto hinzufügen</button>
+                </div>
+                
+                <div id="accounts-list" class="items-list">
+                    <!-- Accounts will be loaded here -->
+                </div>
+
+                <!-- Add Account Form -->
+                <div id="add-account-form" class="add-form hidden">
+                    <h3>Neues Konto</h3>
+                    <form id="account-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="account-name">Kontoname</label>
+                                <input type="text" id="account-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="account-type">Kontotyp</label>
+                                <select id="account-type" name="account_type" required>
+                                    <option value="checking">Girokonto</option>
+                                    <option value="savings">Sparkonto</option>
+                                    <option value="credit">Kreditkarte</option>
+                                    <option value="investment">Investment</option>
+                                    <option value="cash">Bargeld</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="account-currency">Währung</label>
+                                <select id="account-currency" name="currency_code">
+                                    <option value="EUR">EUR</option>
+                                    <option value="USD">USD</option>
+                                    <option value="GBP">GBP</option>
+                                    <option value="CHF">CHF</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="account-balance">Startguthaben</label>
+                                <input type="number" id="account-balance" name="initial_balance" step="0.01" value="0">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="save-btn" onclick="saveAccount()">Speichern</button>
+                            <button type="button" class="cancel-btn" onclick="hideAddAccountForm()">Abbrechen</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Transactions Section -->
+            <section id="transactions" class="section">
+                <div class="section-header">
+                    <h2>Transaktionen</h2>
+                    <div class="header-actions">
+                        <button class="add-btn" onclick="showAddTransactionForm()">+ Transaktion</button>
+                        <button class="import-btn" onclick="showImportForm()">📥 Import</button>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Zeitraum:</label>
+                        <select id="date-filter">
+                            <option value="all">Alle</option>
+                            <option value="today">Heute</option>
+                            <option value="week">Diese Woche</option>
+                            <option value="month">Dieser Monat</option>
+                            <option value="year">Dieses Jahr</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Typ:</label>
+                        <select id="type-filter">
+                            <option value="all">Alle</option>
+                            <option value="income">Einkommen</option>
+                            <option value="expense">Ausgaben</option>
+                            <option value="transfer">Überweisungen</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Konto:</label>
+                        <select id="account-filter">
+                            <option value="all">Alle Konten</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="transactions-list" class="items-list">
+                    <!-- Transactions will be loaded here -->
+                </div>
+
+                <!-- Add Transaction Form -->
+                <div id="add-transaction-form" class="add-form hidden">
+                    <h3>Neue Transaktion</h3>
+                    <form id="transaction-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="transaction-type">Typ</label>
+                                <select id="transaction-type" name="transaction_type" required onchange="updateTransactionForm()">
+                                    <option value="">Typ wählen</option>
+                                    <option value="income">💰 Einkommen</option>
+                                    <option value="expense">💸 Ausgabe</option>
+                                    <option value="transfer">🔄 Überweisung</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="transaction-amount">Betrag</label>
+                                <input type="number" id="transaction-amount" name="amount" step="0.01" required placeholder="0.00">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="transaction-account">Konto</label>
+                                <select id="transaction-account" name="account_id" required>
+                                    <option value="">Konto wählen</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="transaction-date">Datum</label>
+                                <input type="date" id="transaction-date" name="transaction_date" required>
+                            </div>
+                        </div>
+
+                        <!-- Transfer Ziel-Konto (nur bei Überweisungen sichtbar) -->
+                        <div class="form-row" id="transfer-to-row" style="display: none;">
+                            <div class="form-group">
+                                <label for="transaction-transfer-to">Ziel-Konto</label>
+                                <select id="transaction-transfer-to" name="transfer_to_account_id">
+                                    <option value="">Ziel-Konto wählen</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="transaction-category">Kategorie</label>
+                                <select id="transaction-category" name="category_id">
+                                    <option value="">Kategorie wählen</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="transaction-currency">Währung</label>
+                                <select id="transaction-currency" name="currency_code">
+                                    <option value="EUR">EUR</option>
+                                    <option value="USD">USD</option>
+                                    <option value="GBP">GBP</option>
+                                    <option value="CHF">CHF</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="transaction-description">Beschreibung</label>
+                            <input type="text" id="transaction-description" name="description" required placeholder="z.B. Gehalt, Lebensmittel, etc.">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transaction-notes">Notizen (optional)</label>
+                            <textarea id="transaction-notes" name="notes" rows="2" placeholder="Zusätzliche Informationen..."></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="save-btn" onclick="saveTransaction()">💾 Speichern</button>
+                            <button type="button" class="cancel-btn" onclick="hideAddTransactionForm()">❌ Abbrechen</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Budgets Section -->
+            <section id="budgets" class="section">
+                <div class="section-header">
+                    <h2>Budgets</h2>
+                    <button class="add-btn" onclick="showAddBudgetForm()">+ Budget erstellen</button>
+                </div>
+                
+                <div id="budgets-list" class="items-list">
+                    <!-- Budgets will be loaded here -->
+                </div>
+
+                <!-- Add Budget Form -->
+                <div id="add-budget-form" class="add-form hidden">
+                    <h3>Neues Budget</h3>
+                    <form id="budget-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="budget-name">Budgetname</label>
+                                <input type="text" id="budget-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="budget-amount">Budgetbetrag</label>
+                                <input type="number" id="budget-amount" name="amount" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="budget-period-start">Startdatum</label>
+                                <input type="date" id="budget-period-start" name="period_start" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="budget-period-end">Enddatum</label>
+                                <input type="date" id="budget-period-end" name="period_end" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="save-btn">Speichern</button>
+                            <button type="button" class="cancel-btn" onclick="hideAddBudgetForm()">Abbrechen</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Goals Section -->
+            <section id="invoices" class="section">
+                <div class="analytics-header-section">
+                    <div class="analytics-title-group">
+                        <h2>🧾 Rechnungsformular</h2>
+                        <p class="analytics-subtitle">Professionelle Rechnungen erstellen und automatisch versenden</p>
+                    </div>
+                </div>
+                
+                <div class="analytics-dashboard">
+                    <div class="analytics-card full-width">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3>📋 Neue Rechnung erstellen</h3>
+                                <p>Vollständiges Rechnungsformular mit automatischem E-Mail-Versand</p>
+                            </div>
+                        </div>
+                        <div id="invoice-form-container" class="invoice-form-container">
+                            <!-- Invoice form will be loaded here -->
+                            <div class="loading-state">
+                                <div class="loading-spinner">⏳</div>
+                                <p>Lade Rechnungsformular...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="section">
+                <div class="analytics-header-section">
+                    <div class="analytics-title">
+                        <h2>📊 Business Analytics</h2>
+                        <p class="analytics-subtitle">Detaillierte Finanzanalyse und KPI-Dashboard</p>
+                    </div>
+                    <div class="analytics-controls">
+                        <div class="period-selector">
+                            <label>Zeitraum:</label>
+                            <select id="analytics-period" class="modern-select">
+                                <option value="month">Dieser Monat</option>
+                                <option value="quarter">Dieses Quartal</option>
+                                <option value="year">Dieses Jahr</option>
+                                <option value="custom">Benutzerdefiniert</option>
+                            </select>
+                        </div>
+                        <button class="analytics-refresh-btn" onclick="window.financeApp.loadAnalytics()">
+                            🔄 Aktualisieren
+                        </button>
+                        <button class="analytics-export-btn" onclick="exportReport()">
+                            📈 Exportieren
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- Analytics Charts Grid -->
+                <div class="analytics-dashboard">
+                    <div class="analytics-card primary">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3>💹 Einkommen vs. Ausgaben</h3>
+                                <p>Monatlicher Cashflow-Vergleich</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="chart-refresh" onclick="window.financeApp.loadAnalytics()">🔄</button>
+                            </div>
+                        </div>
+                        <div id="income-expense-chart" class="modern-chart">
+                            <div class="loading-state">
+                                <div class="business-loader">📊</div>
+                                <p>Lade Cashflow-Daten...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card secondary">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3>🏷️ Ausgaben-Kategorien</h3>
+                                <p>Kostenverteilung nach Bereichen</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="chart-refresh" onclick="window.financeApp.loadAnalytics()">🔄</button>
+                            </div>
+                        </div>
+                        <div id="category-analysis" class="modern-chart">
+                            <div class="loading-state">
+                                <div class="business-loader">🎯</div>
+                                <p>Analysiere Kategorien...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card tertiary">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3>📈 Performance-Trends</h3>
+                                <p>12-Monats-Entwicklung</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="chart-refresh" onclick="window.financeApp.loadAnalytics()">🔄</button>
+                            </div>
+                        </div>
+                        <div id="trend-chart" class="modern-chart">
+                            <div class="loading-state">
+                                <div class="business-loader">📊</div>
+                                <p>Berechne Trends...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card quaternary">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3>🎯 Budget-Kontrolle</h3>
+                                <p>Zielerreichung und Varianzen</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="chart-refresh" onclick="window.financeApp.loadAnalytics()">🔄</button>
+                            </div>
+                        </div>
+                        <div id="budget-performance" class="modern-chart">
+                            <div class="loading-state">
+                                <div class="business-loader">💼</div>
+                                <p>Analysiere Budgets...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Message Container -->
+    <div id="message-container" class="message-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}?v=20250921y"></script>
+</body>
+</html>
+

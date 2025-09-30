@@ -1,0 +1,26 @@
+# Database
+DATABASE_URL=postgresql://user:password@localhost/finance_db
+
+# JWT Secret Key (CHANGE IN PRODUCTION!)
+JWT_SECRET_KEY=your-super-secret-jwt-key-change-in-production
+
+# Redis
+REDIS_URL=redis://localhost:6379/0
+
+# Mail Configuration
+MAIL_SERVER=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USE_TLS=true
+MAIL_USERNAME=your-email@gmail.com
+MAIL_PASSWORD=your-app-password
+
+# Security
+SECRET_KEY=your-secret-key-change-in-production
+
+# Flask Environment
+FLASK_ENV=development
+FLASK_DEBUG=true
+
+# API Configuration
+API_TITLE=Personal Finance API
+API_VERSION=v1
